@@ -1,0 +1,22 @@
+# Environnements
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.env
+
+# Données brutes (jamais versionnées)
+data/raw/*
+!data/raw/.gitkeep
+
+# Tracking MLflow local
+mlruns/
+mlartifacts/
+
+# Modèles : à revisiter à l'étape déploiement
+models/*
+!models/.gitkeep
+
+.DS_Store
