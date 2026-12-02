@@ -61,19 +61,27 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
     return df.drop(columns=[c for c in DROP_COLS if c in df.columns])
 
 
-def build_preprocessor() -> ColumnTransformer:
-    """Préprocesseur non ajusté : à fit sur le train uniquement."""
+def build_preprocessor(exclude=()) -> ColumnTransformer:
+    """Préprocesseur non ajusté : à fit sur le train uniquement.
+
+    exclude : noms de features à retirer (sert aux tests d'ablation).
+    """
+    ex = set(exclude)
+    num = [c for c in NUMERIC_FEATURES if c not in ex]
+    binary = [c for c in BINARY_FEATURES if c not in ex]
+    cat = [c for c in CATEGORICAL_FEATURES if c not in ex]
+
     numeric = Pipeline([
         ("imputer", SimpleImputer(strategy="median")),
         ("scaler", StandardScaler()),
     ])
-    prep = ColumnTransformer(
-        [
-            ("num", numeric, NUMERIC_FEATURES),
-            ("bin", "passthrough", BINARY_FEATURES),
-            ("cat", OneHotEncoder(handle_unknown="ignore", drop="if_binary",
-                                  sparse_output=False), CATEGORICAL_FEATURES),
-        ],
-        verbose_feature_names_out=False,
-    )
+    parts = []
+    if num:
+        parts.append(("num", numeric, num))
+    if binary:
+        parts.append(("bin", "passthrough", binary))
+    if cat:
+        parts.append(("cat", OneHotEncoder(handle_unknown="ignore", drop="if_binary",
+                                           sparse_output=False), cat))
+    prep = ColumnTransformer(parts, verbose_feature_names_out=False)
     return prep.set_output(transform="pandas")
