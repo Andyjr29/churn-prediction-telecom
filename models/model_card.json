@@ -2,8 +2,6 @@
   "model": "LogisticRegression",
   "input_columns": [
     "tenure",
-    "MonthlyCharges",
-    "TotalCharges",
     "SeniorCitizen",
     "Partner",
     "Dependents",
@@ -20,17 +18,26 @@
     "PaperlessBilling",
     "PaymentMethod"
   ],
+  "excluded_features": [
+    "n_services",
+    "n_protection",
+    "charge_gap",
+    "auto_payment",
+    "is_new_customer",
+    "TotalCharges",
+    "MonthlyCharges"
+  ],
   "threshold_breakeven": 0.3333333333333333,
   "assumptions": {
     "ltv": 200,
     "success_rate": 0.3,
     "cost_per_contact": 20
   },
-  "cv_pr_auc": 0.6615,
+  "cv_pr_auc": 0.6602,
   "test": {
-    "pr_auc": 0.6343,
-    "roc_auc": 0.8423,
-    "recall_at_threshold": 0.717,
+    "pr_auc": 0.6305,
+    "roc_auc": 0.8395,
+    "recall_at_threshold": 0.711,
     "precision_at_threshold": 0.538
   },
   "versions": {

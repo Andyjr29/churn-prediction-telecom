@@ -31,7 +31,7 @@ CATEGORICAL_FEATURES = [
 ]
 MODEL_FEATURES = NUMERIC_FEATURES + BINARY_FEATURES + CATEGORICAL_FEATURES
 
-# Features construites à la main : testées en ablation, aucun gain mesuré
+# Features construites à la main : testées en ablation (étapes 5 et 6), aucun gain mesuré
 ENGINEERED_FEATURES = [
     "n_services", "n_protection", "charge_gap", "auto_payment", "is_new_customer",
 ]
