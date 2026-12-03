@@ -20,3 +20,10 @@ def test_expected_profit():
     p = [0.9, 0.8]
     # 2 contactés (coût 40), 1 vrai churner sauvé avec proba 0.5 x 100
     assert expected_profit(y, p, 0.5, ltv=100, success_rate=0.5, cost_per_contact=20) == pytest.approx(50 - 40)
+
+
+def test_reference_profits():
+    from src.model_trainer import reference_profits
+    r = reference_profits([1, 0, 0, 0], ltv=100, success_rate=0.5, cost_per_contact=10)
+    assert r["tout le monde"] == pytest.approx(50 - 40)
+    assert r["modèle parfait"] == pytest.approx(50 - 10)

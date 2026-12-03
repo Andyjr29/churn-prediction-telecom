@@ -65,3 +65,19 @@ def expected_profit(y_true, proba, threshold, ltv, success_rate, cost_per_contac
     """Gain net d'une campagne : clients sauvés x LTV - coût de tous les contacts."""
     m = metrics_at_threshold(y_true, proba, threshold)
     return m["tp"] * success_rate * ltv - m["contacted"] * cost_per_contact
+
+
+def reference_profits(y_true, ltv, success_rate, cost_per_contact) -> dict:
+    """Gains de référence pour situer le modèle :
+    - personne : aucune campagne
+    - tout le monde : on contacte toute la base
+    - parfait : on ne contacte que les vrais futurs partants
+    """
+    y_true = np.asarray(y_true)
+    n, n_churn = len(y_true), int(y_true.sum())
+    gain_per_saved = success_rate * ltv
+    return {
+        "personne": 0.0,
+        "tout le monde": n_churn * gain_per_saved - n * cost_per_contact,
+        "modèle parfait": n_churn * (gain_per_saved - cost_per_contact),
+    }
