@@ -20,3 +20,5 @@ models/*
 !models/.gitkeep
 
 .DS_Store
+!models/churn_pipeline.joblib
+!models/model_card.json

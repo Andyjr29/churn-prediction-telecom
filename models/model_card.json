@@ -1,0 +1,39 @@
+{
+  "model": "LogisticRegression",
+  "input_columns": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "threshold_breakeven": 0.3333333333333333,
+  "assumptions": {
+    "ltv": 200,
+    "success_rate": 0.3,
+    "cost_per_contact": 20
+  },
+  "cv_pr_auc": 0.6615,
+  "test": {
+    "pr_auc": 0.6343,
+    "roc_auc": 0.8423,
+    "recall_at_threshold": 0.717,
+    "precision_at_threshold": 0.538
+  },
+  "versions": {
+    "scikit-learn": "1.6.1"
+  }
+}
